@@ -1,0 +1,60 @@
+env: dev_stable
+application_name: Entity Resolution
+
+azure:
+  storage:
+    accountKey: "<AZURE_STORAGE_ACCOUNT_KEY>"
+    accountName: "fs.azure.account.key.mortarstoragedevstable.dfs.core.windows.net"
+    AZURE_STORAGE_CONNECTION_STRING: "<AZURE_STORAGE_CONNECTION_STRING>"
+
+storage:
+  delta:
+    mainPath: "abfss://datalake@mortarstoragedevstable.dfs.core.windows.net/"
+  
+
+  #Er model generation
+  erGeneration:
+    DeltaTable:
+      settings_path_temp: "/dependency/01_data_pipeline/entity_resolution/settings/temp"
+      settings_path_out_temp: "/dependency/01_data_pipeline/entity_resolution/settings/output_temp"
+      pre_er_path: "/data_engineering/transitionary/01_data_pipeline/clients/pre_entity_resolution/data"
+
+  #Source file path
+  src:
+    deltaPath:
+      metadata_path: "/metadata"
+      data_path: "/data"
+      id_pool: "_data_pool/id_pool/"
+      graph_path: "/transitionary/clients/entity_resolution"
+      settings_path_output: "/common/entity_resolution/settings/output"
+      pre_er_path: "/transitionary/clients/enriched"
+      settings_path: "/common/entity_resolution/settings"
+      email_validity_path: "/_data_pool/email_pool"
+      entity_resolution_path: "/transitionary/clients/post_entity_resolution"
+      output_path: "/transitionary/clients/post_entity_resolution"
+      checkpoint_directory: "/transitionary/clients/post_entity_resolution/checkpoints"
+
+  # master generations path
+
+  input:
+    client_master_path: "/transitionary/clients/post_entity_resolution"
+    validity_path: "/common/email_validation"
+    acustic_path: "/custom_changes/acoustic"
+    email_change_path: "/custom_changes/email_changes"
+    unsubs_path: "/custom_changes/accepts_marketing_updates"
+
+  output:
+    save_path: "/processed/clients"
+
+  checkPoint:
+    checkpoint_directory: "/transitionary/clients/post_entity_resolution/checkpoints"
+
+queue:
+  jobQueue:
+    name: 'aks-batch-jobs-queue'
+
+
+logstash:
+  host: "139.144.98.134"
+  port: 5045
+  version: 1

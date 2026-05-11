@@ -1,0 +1,83 @@
+# macOS / OS metadata
+.DS_Store
+._*
+Thumbs.db
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+venv-new/
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+*.local
+*.local.yml
+*.local.yaml
+src/main/resources/application-local.yml
+src/main/resources/application-*.local.yml
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs
+*.log
+logs/
+log/
+
+# Spark / Delta / Databricks runtime artifacts
+.databricks/
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoint/
+checkpoints/
+graphframes_tempdir/
+*.crc
+_SUCCESS
+_committed_*
+_started_*
+
+# Generated data and model artifacts
+data/
+tmp/
+temp/
+artifacts/
+models/
+mlruns/
+*.ckpt
+*.h5
+*.keras
+*.pb
+
+# Dependency and package caches
+.cache/
+pip-wheel-metadata/
+wheelhouse/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
